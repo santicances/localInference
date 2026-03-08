@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>NPU Studio Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/tokyo-night-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-[#050505] text-gray-200 flex h-screen overflow-hidden">
+
+    <aside class="w-72 border-r border-white/10 flex flex-col p-4 gap-4 bg-[#0a0a0a]">
+        <h1 class="text-xl font-black italic text-blue-500">NPU <span class="text-white">STUDIO</span></h1>
+        <button onclick="newChat()" class="bg-blue-600 hover:bg-blue-500 p-2 rounded-lg text-sm font-bold transition">+ Nuevo Chat</button>
+        <div id="chat-list" class="flex-1 overflow-y-auto space-y-2 custom-scroll"></div>
+    </aside>
+
+    <main class="flex-1 flex flex-col relative">
+        <header class="p-4 border-b border-white/5 flex justify-between items-center bg-[#050505]/80 backdrop-blur-md">
+            <span id="chat-title" class="text-sm font-medium text-gray-400">Selecciona o inicia un chat</span>
+            <div class="flex items-center gap-2 text-[10px] text-green-500"><i class="fa-solid fa-circle text-[6px] animate-pulse"></i> NPU READY</div>
+        </header>
+
+        <div id="chat-win" class="flex-1 overflow-y-auto p-6 space-y-8 custom-scroll">
+            </div>
+
+        <footer class="p-6 bg-gradient-to-t from-[#050505] via-[#050505] to-transparent">
+            <div class="max-w-4xl mx-auto bg-[#111] border border-white/10 rounded-2xl p-2 flex items-end gap-2 focus-within:border-blue-500 transition shadow-2xl">
+                <textarea id="in" rows="1" oninput="this.style.height='';this.style.height=this.style.scrollHeight+'px'" placeholder="Pregunta algo a la NPU..." class="bg-transparent flex-1 p-3 outline-none text-sm resize-none"></textarea>
+                <button onclick="send()" id="btn" class="bg-white text-black w-10 h-10 rounded-xl hover:bg-blue-500 hover:text-white transition-all flex items-center justify-center mb-1">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
